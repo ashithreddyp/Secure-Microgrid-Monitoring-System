@@ -1,0 +1,44 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+credentials.json
+secrets.json
+
+# Generated logs
+*.log
+logs/
+
+# Private reports and unidentified files
+Reports/
+9lhO+B0WEODwqVA96DxBYCTz.txt
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archives and backups
+*.zip
+*.bak
+*.backup
+
+# Testing cache
+.pytest_cache/
+.coverage
+migrate_config.py
+audit_public.py
