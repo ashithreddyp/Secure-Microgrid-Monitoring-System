@@ -1,712 +1,268 @@
-\# Secure Microgrid Monitoring System
+ <h1 align="center">Secure Microgrid Monitoring System</h1>
 
+<p align="center">
+  Real-Time IoT Monitoring, Intrusion Detection & Cybersecurity Simulation
+</p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white" alt="Flask">
+  <img src="https://img.shields.io/badge/MQTT-660066?style=flat-square&logo=mqtt&logoColor=white" alt="MQTT">
+  <img src="https://img.shields.io/badge/Socket.IO-010101?style=flat-square&logo=socketdotio&logoColor=white" alt="Socket.IO">
+  <img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white" alt="NumPy">
+</p>
 
-\## Overview
+<p align="center">
+  <a href="#overview">Overview</a> &nbsp;·&nbsp;
+  <a href="#features">Features</a> &nbsp;·&nbsp;
+  <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
+  <a href="#getting-started">Getting Started</a> &nbsp;·&nbsp;
+  <a href="#security">Security</a>
+</p>
 
+---
 
+## Overview
 
-The Secure Microgrid Monitoring System is an IoT-based cybersecurity monitoring and simulation platform designed to demonstrate real-time microgrid monitoring, intrusion detection, threat analysis and security event management.
+An IoT-based cybersecurity platform designed to demonstrate real-time microgrid monitoring, intrusion detection, simulated cyberattacks and security event analysis.
 
+The system integrates simulated sensor telemetry with MQTT communication, a dedicated intrusion detection engine and an interactive web dashboard powered by Flask and Socket.IO.
 
+Two independent implementations support **HiveMQ** and **ThingSpeak**, enabling experimentation with different IoT communication environments.
 
-The system combines simulated sensor telemetry, MQTT communication, an intrusion detection engine and a web-based monitoring dashboard. It provides two implementations supporting HiveMQ and ThingSpeak for IoT communication.
+## Features
 
+| Module | Capabilities |
+| :--- | :--- |
+| Real-Time Monitoring | Continuous sensor simulation and live dashboard updates |
+| Intrusion Detection | Threat processing, classification and security alerts |
+| Attack Simulation | Eight categories of simulated cybersecurity threats |
+| IoT Communication | MQTT publishing and subscription |
+| Security Analytics | Attack statistics and event visualization |
+| Reporting | Security logs, CSV exports and system reports |
+| Authentication | Administrator login and session management |
+| Configuration | Environment-based credential management |
 
+## Architecture
 
-The project demonstrates the integration of cybersecurity, Internet of Things, real-time web technologies and smart grid infrastructure.
+```mermaid
+flowchart TD
+    A[Simulated Microgrid Sensors] --> B[MQTT Communication]
 
+    B --> C[HiveMQ Implementation]
+    B --> D[ThingSpeak Implementation]
 
+    C --> E[Flask Application]
+    D --> E
 
-\## Objectives
+    F[Attack Simulation Engine] --> G[Intrusion Detection Engine]
+    E --> G
 
+    G --> H[Security Event Processing]
 
+    H --> I[Logs and Reports]
+    H --> J[Socket.IO]
 
-\- Monitor simulated microgrid sensor data in real time.
-
-\- Demonstrate MQTT-based IoT communication.
-
-\- Identify suspicious activities and potential cybersecurity threats.
-
-\- Simulate multiple categories of cyberattacks in controlled environments.
-
-\- Provide centralized security monitoring and alert management.
-
-\- Generate security logs, CSV exports and system reports.
-
-\- Protect dashboard access through administrator authentication.
-
-
-
-\## Key Features
-
-
-
-\### Real-Time Microgrid Monitoring
-
-
-
-\- Simulated microgrid sensor telemetry.
-
-\- Continuous background data generation.
-
-\- Real-time dashboard updates using Socket.IO.
-
-\- MQTT-based data transmission and reception.
-
-\- Centralized monitoring of system activity.
-
-
-
-\### Intrusion Detection System
-
-
-
-\- Dedicated intrusion detection engine.
-
-\- Automated threat processing.
-
-\- Security event classification.
-
-\- Attack statistics and alert tracking.
-
-\- Continuous monitoring of simulated suspicious activity.
-
-
-
-\### Cybersecurity Simulation
-
-
-
-The platform includes simulation routines representing the following attack categories:
-
-
-
-| Attack category | Purpose |
-
-|---|---|
-
-| Distributed Denial of Service | Demonstrate excessive traffic and service disruption scenarios. |
-
-| Injection | Represent malicious or unexpected data inputs. |
-
-| Replay | Demonstrate the risks associated with repeated messages. |
-
-| Fuzzing | Represent abnormal and malformed inputs. |
-
-| Session Hijacking | Demonstrate unauthorized session activity scenarios. |
-
-| Zero-Day | Represent previously unidentified threat scenarios. |
-
-| Cryptographic Attacks | Demonstrate simulated cryptographic security threats. |
-
-| Firmware Attacks | Represent threats associated with embedded device firmware. |
-
-
-
-These routines are intended for educational cybersecurity simulation rather than validated exploitation of real-world infrastructure.
-
-
-
-\### Security Dashboard
-
-
-
-\- Real-time sensor monitoring.
-
-\- Security alerts and threat statistics.
-
-\- Attack activity visualization.
-
-\- Administrator login and logout.
-
-\- Security log downloads.
-
-\- CSV alert exports.
-
-\- System report generation.
-
-\- Alert management.
-
-
-
-\### Configuration Management
-
-
-
-\- Environment-based application configuration.
-
-\- Separate HiveMQ and ThingSpeak credentials.
-
-\- Administrator credentials configured outside the source code.
-
-\- Private environment files excluded from version control.
-
-\- Public environment configuration template.
-
-
-
-\## Technology Stack
-
-
-
-| Technology | Purpose |
-
-|---|---|
-
-| Python | Backend application and simulation logic |
-
-| Flask | Web application framework |
-
-| Flask-SocketIO | Real-time server-client communication |
-
-| MQTT | IoT messaging protocol |
-
-| Paho MQTT | MQTT client implementation |
-
-| HiveMQ | MQTT broker integration |
-
-| ThingSpeak | IoT platform integration |
-
-| Eventlet | Asynchronous networking |
-
-| NumPy | Numerical processing |
-
-| HTML | Dashboard and login page structure |
-
-| CSS | User interface styling |
-
-| JavaScript | Client-side functionality |
-
-| Python-dotenv | Environment variable management |
-
-| Git | Version control |
-
-
-
-\## System Architecture
-
-
-
-```text
-
-Simulated Microgrid Sensors
-
-&#x20;           |
-
-&#x20;           v
-
-&#x20;   MQTT Communication
-
-&#x20;           |
-
-&#x20;   +-------+-------+
-
-&#x20;   |               |
-
-&#x20; HiveMQ        ThingSpeak
-
-&#x20;   |               |
-
-&#x20;   +-------+-------+
-
-&#x20;           |
-
-&#x20;           v
-
-&#x20;  Flask Application
-
-&#x20;           |
-
-&#x20;   +-------+--------+
-
-&#x20;   |                |
-
-Intrusion         Attack
-
-Detection         Simulation
-
-Engine            Routines
-
-&#x20;   |                |
-
-&#x20;   +-------+--------+
-
-&#x20;           |
-
-&#x20;           v
-
-&#x20;   Security Processing
-
-&#x20;           |
-
-&#x20;   +-------+--------+
-
-&#x20;   |                |
-
-Security Logs    Flask-SocketIO
-
-and Reports           |
-
-&#x20;                     v
-
-&#x20;             Monitoring Dashboard
-
+    J --> K[Monitoring Dashboard]
 ```
 
+The diagram represents the logical system architecture. HiveMQ and ThingSpeak operate as alternative application implementations.
 
+## Cybersecurity Simulation
 
-The diagram represents the logical architecture of the platform. HiveMQ and ThingSpeak are provided through separate application implementations.
+The system includes dedicated routines for the following simulated attack categories.
 
+| Attack Category | Simulation Focus |
+| :--- | :--- |
+| DDoS | Excessive traffic and service disruption |
+| Injection | Malicious or unexpected inputs |
+| Replay | Repeated message activity |
+| Fuzzing | Abnormal and malformed inputs |
+| Session Hijacking | Unauthorized session activity |
+| Zero-Day | Previously unidentified threat scenarios |
+| Cryptographic Attacks | Cryptographic security threats |
+| Firmware Attacks | Embedded device security threats |
 
+These simulations are intended for controlled educational and research environments.
 
-\## Project Structure
+## Technology Stack
 
+| Layer | Technologies |
+| :--- | :--- |
+| Backend | Python, Flask |
+| Frontend | HTML, CSS, JavaScript |
+| Real-Time Communication | Flask-SocketIO, Eventlet |
+| IoT Messaging | MQTT, Paho MQTT |
+| IoT Platforms | HiveMQ, ThingSpeak |
+| Numerical Processing | NumPy |
+| Configuration | Python-dotenv |
+| Version Control | Git, GitHub |
 
+## Project Structure
 
 ```text
-
 Secure-Microgrid-Monitoring-System/
-
-|
-
-|-- app.py
-
-|-- app1.py
-
-|-- requirements.txt
-
-|-- .env.example
-
-|-- .gitignore
-
-|-- README.md
-
-|
-
-|-- templates/
-
-&#x20;   |-- dashboard.html
-
-&#x20;   |-- login.html
-
+├── app.py                  # HiveMQ implementation
+├── app1.py                 # ThingSpeak implementation
+├── templates/
+│   ├── dashboard.html      # Monitoring dashboard
+│   └── login.html          # Authentication interface
+├── .env.example            # Configuration template
+├── .gitignore
+├── requirements.txt
+└── README.md
 ```
 
+## Getting Started
 
+### Prerequisites
 
-| File | Description |
+- Python 3.13
+- Git and pip
+- An authorized MQTT broker or ThingSpeak environment
 
-|---|---|
-
-| app.py | HiveMQ-based application implementation |
-
-| app1.py | ThingSpeak-based application implementation |
-
-| requirements.txt | Python dependencies |
-
-| .env.example | Public environment configuration template |
-
-| .gitignore | Version control exclusion rules |
-
-| dashboard.html | Real-time monitoring dashboard |
-
-| login.html | Administrator authentication interface |
-
-
-
-\## Installation and Setup
-
-
-
-\### Prerequisites
-
-
-
-\- Python 3.13 recommended
-
-\- pip
-
-\- Git
-
-\- MQTT broker or ThingSpeak account
-
-\- Internet connectivity for external IoT services
-
-
-
-\### 1. Clone the Repository
-
-
+### 1. Clone the Repository
 
 ```bash
-
 git clone https://github.com/ashithreddyp/Secure-Microgrid-Monitoring-System.git
-
 cd Secure-Microgrid-Monitoring-System
-
 ```
 
-
-
-\### 2. Create a Virtual Environment
-
-
+### 2. Install Dependencies
 
 ```bash
-
 python -m venv .venv
-
 ```
 
+Activate the virtual environment.
 
-
-Windows Command Prompt:
-
-
+**Windows**
 
 ```cmd
-
-.venv\\Scripts\\activate
-
+.venv\Scripts\activate
 ```
 
-
-
-Linux or macOS:
-
-
+**Linux / macOS**
 
 ```bash
-
 source .venv/bin/activate
-
 ```
 
-
-
-\### 3. Install Dependencies
-
-
+Install the required packages.
 
 ```bash
-
-python -m pip install --upgrade pip
-
-pip install -r requirements.txt
-
+python -m pip install -r requirements.txt
 ```
 
+### 3. Configure Environment Variables
 
+Create a private `.env` file from the provided `.env.example` template.
 
-\### 4. Configure Environment Variables
-
-
-
-Create a private `.env` file using the provided `.env.example` template.
-
-
-
-Windows:
-
-
+**Windows**
 
 ```cmd
-
 copy .env.example .env
-
 ```
 
-
-
-Linux or macOS:
-
-
+**Linux / macOS**
 
 ```bash
-
 cp .env.example .env
-
 ```
 
+| Configuration | Purpose |
+| :--- | :--- |
+| `HIVEMQ_*` | HiveMQ connection and authentication settings |
+| `THINGSPEAK_*` | ThingSpeak channel and MQTT settings |
+| `*_SECRET_KEY` | Flask session configuration |
+| `*_ADMIN_USERNAME` | Dashboard login identity |
+| `*_ADMIN_PASSWORD` | Dashboard login password |
 
+Replace all required placeholders for the selected implementation with your own authorized configuration.
 
-Replace the placeholder values with your own authorized configuration.
+Never commit the private `.env` file.
 
+### 4. Run the Application
 
-
-\### HiveMQ Configuration
-
-
-
-| Environment variable | Description |
-
-|---|---|
-
-| HIVEMQ\_SECRET\_KEY | Flask application secret |
-
-| HIVEMQ\_HIVEMQ\_BROKER | MQTT broker hostname |
-
-| HIVEMQ\_HIVEMQ\_PORT | MQTT broker port |
-
-| HIVEMQ\_HIVEMQ\_USER | MQTT username |
-
-| HIVEMQ\_HIVEMQ\_PASS | MQTT password |
-
-| HIVEMQ\_MQTT\_TOPIC\_PUBLISH | Publishing topic |
-
-| HIVEMQ\_MQTT\_TOPIC\_SUBSCRIBE | Subscription topic |
-
-| HIVEMQ\_ADMIN\_USERNAME | Administrator username |
-
-| HIVEMQ\_ADMIN\_PASSWORD | Administrator password |
-
-
-
-\### ThingSpeak Configuration
-
-
-
-| Environment variable | Description |
-
-|---|---|
-
-| THINGSPEAK\_SECRET\_KEY | Flask application secret |
-
-| THINGSPEAK\_CHANNEL\_ID | ThingSpeak channel identifier |
-
-| THINGSPEAK\_WRITE\_KEY | Channel write API key |
-
-| THINGSPEAK\_READ\_KEY | Channel read API key |
-
-| THINGSPEAK\_MQTT\_USER | MQTT username |
-
-| THINGSPEAK\_MQTT\_PASS | MQTT password |
-
-| THINGSPEAK\_MQTT\_BROKER | MQTT broker hostname |
-
-| THINGSPEAK\_MQTT\_PORT | MQTT broker port |
-
-| THINGSPEAK\_ADMIN\_USERNAME | Administrator username |
-
-| THINGSPEAK\_ADMIN\_PASSWORD | Administrator password |
-
-
-
-Configure the environment variables required by the selected application.
-
-
-
-Never commit the private `.env` file or use production credentials for cybersecurity simulations.
-
-
-
-\## Running the Application
-
-
-
-Run only the implementation appropriate for your configured IoT environment.
-
-
-
-\### HiveMQ Implementation
-
-
+**HiveMQ implementation**
 
 ```bash
-
 python app.py
-
 ```
 
-
-
-\### ThingSpeak Implementation
-
-
+**ThingSpeak implementation**
 
 ```bash
-
 python app1.py
-
 ```
 
-
-
-Open the local application address reported in the terminal and authenticate using the configured administrator credentials.
-
-
-
-Use an isolated, authorized MQTT environment when running the simulation.
-
-
-
-\## Application Endpoints
-
-
-
-| Method | Endpoint | Purpose |
-
-|---|---|---|
-
-| GET | / | Monitoring dashboard |
-
-| GET, POST | /login | Administrator authentication |
-
-| GET | /logout | Administrator logout |
-
-| GET | /api/dashboard-data | Dashboard monitoring data |
-
-| GET | /api/download-logs | Security log download |
-
-| GET | /api/export-csv | CSV alert export |
-
-| GET | /api/system-report | System report generation |
-
-| GET | /api/attack-stats | Attack statistics |
-
-| POST | /api/clear-alerts | Alert clearing |
-
-
-
-The HiveMQ implementation additionally provides a sensor debugging endpoint at `/api/debug-sensors`.
-
-
-
-Real-time communication is handled through Socket.IO.
-
-
-
-\## Security Considerations
-
-
-
-The project incorporates several measures for configuration and credential protection:
-
-
-
-\- Environment-based credential management.
-
-\- Administrator authentication.
-
-\- Exclusion of private configuration files from Git.
-
-\- Exclusion of generated logs and reports from Git.
-
-\- Removal of hardcoded administrator credentials from startup messages.
-
-\- Separation of public configuration templates and private configuration values.
-
-
-
-The application is a research and educational prototype. It has not undergone a comprehensive penetration test or production security assessment.
-
-
-
-\## Validation
-
-
-
-The following checks were completed before the initial public release:
-
-
-
-\- Python syntax validation.
-
-\- Dependency consistency verification.
-
-\- Flask-SocketIO initialization.
-
-\- HiveMQ application initialization.
-
-\- ThingSpeak application initialization.
-
-\- HTTP 200 responses from both login pages.
-
-\- Git exclusion verification.
-
-\- Automated credential and sensitive-pattern scanning.
-
-
-
-Live MQTT communication and end-to-end authentication require additional validation in a configured environment.
-
-
-
-\## Applications
-
-
-
-\- IoT cybersecurity research.
-
-\- Smart grid security education.
-
-\- Microgrid monitoring demonstrations.
-
-\- MQTT security experimentation.
-
-\- Intrusion detection demonstrations.
-
-\- Cyberattack simulation laboratories.
-
-\- Academic and engineering projects.
-
-
-
-\## Future Enhancements
-
-
-
-\- Machine learning-based anomaly detection.
-
-\- Historical telemetry storage and analysis.
-
-\- Advanced threat correlation.
-
-\- Role-based access control.
-
-\- Stronger password hashing and session security.
-
-\- Automated security and integration testing.
-
-\- Containerized deployment.
-
-\- Integration with authorized physical microgrid sensors.
-
-\- Enhanced alert prioritization and incident response.
-
-\- Improved scalability and monitoring capabilities.
-
-
-
-\## Ethical Use
-
-
-
-This project is intended exclusively for educational, research and authorized cybersecurity testing purposes.
-
-
-
-All attack simulation functionality must be used within isolated environments or systems for which explicit authorization has been obtained.
-
-
-
-The project is not intended to disrupt operational microgrids, public MQTT infrastructure or third-party systems.
-
-
-
-\## Author
-
-
-
-\*\*Ashith Reddy\*\*
-
-
-
-\- GitHub: https://github.com/ashithreddyp
-
-\- LinkedIn: https://www.linkedin.com/in/ashith-reddy/
-
-
-
-
-
+Run only the implementation appropriate for your configured environment.
+
+Open the local application address displayed in the terminal and sign in using your configured credentials.
+
+## API Reference
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| GET | `/` | Monitoring dashboard |
+| GET, POST | `/login` | Authentication |
+| GET | `/logout` | Session termination |
+| GET | `/api/dashboard-data` | Monitoring data |
+| GET | `/api/attack-stats` | Attack statistics |
+| GET | `/api/download-logs` | Download security logs |
+| GET | `/api/export-csv` | Export alert data |
+| GET | `/api/system-report` | Generate system report |
+| POST | `/api/clear-alerts` | Clear security alerts |
+
+The HiveMQ implementation also includes `/api/debug-sensors`.
+
+## Security
+
+- Environment-based credential management.
+- Authenticated dashboard access.
+- Private configuration excluded from version control.
+- Generated logs and reports excluded from version control.
+- No hardcoded credential display in startup messages.
+
+### Validation
+
+- [x] Python syntax validation
+- [x] Dependency consistency verification
+- [x] Flask-SocketIO initialization
+- [x] Both application initialization tests
+- [x] Login page HTTP response tests
+- [x] Automated credential scan and findings review
+- [ ] End-to-end authentication testing
+- [ ] Live MQTT integration testing
+- [ ] Comprehensive security assessment
+
+This application is an educational prototype and is not intended for production-critical infrastructure.
+
+## Roadmap
+
+- Machine learning-based anomaly detection
+- Persistent historical telemetry
+- Advanced threat correlation
+- Role-based access control
+- Enhanced password and session security
+- Automated integration testing
+- Containerized deployment
+- Physical sensor integration
+
+## Ethical Use
+
+This repository is intended for educational research and authorized cybersecurity testing.
+
+Attack simulations must only be performed within isolated environments or systems for which explicit authorization has been obtained.
+
+---
+
+<p align="center">
+  <strong>Developed by Ashith Reddy</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ashithreddyp">GitHub</a>
+  &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/ashith-reddy/">LinkedIn</a>
+</p>
